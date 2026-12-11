@@ -1,5 +1,9 @@
 # Pose Gallery — local reference library
 
+![PoseGallery sharing preview](assets/social/pose-gallery-preview.jpg)
+
+Social sharing banner: `assets/social/pose-gallery-preview.jpg` (1200 × 630 JPEG). Open Graph and Twitter card tags in `index.html` use `https://jovol-studio.github.io/pose-gallery/`; update these absolute URLs when hosting elsewhere.
+
 Open **index.html** directly in a current Chrome, Edge, Firefox, or Safari browser. No container, Node.js, package installation, build, web server, or internet connection is needed.
 
 Keep these files together when copying the gallery:
