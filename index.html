@@ -70,8 +70,16 @@
     <noscript><p class="empty">請在瀏覽器啟用 JavaScript，以瀏覽本機圖庫。 / Enable JavaScript in your browser to browse this local gallery.</p></noscript>
   </main>
   <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
-    <div class="preview-toolbar"><h2 id="info-title">關於及鳴謝 / About &amp; credits</h2><button id="info-close" type="button" aria-label="關閉資訊 / Close information" autofocus>✕</button></div>
+    <div class="preview-toolbar"><h2 id="info-title">關於及鳴謝 / About &amp; credits</h2><button id="info-close" type="button" aria-label="關閉資訊 / Close information" autofocus><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="info-content">
+      <div class="share-app">
+        <button id="share-app-button" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 16V3m0 0-4 4m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="share-app-label" aria-live="polite">分享此應用程式 / Share this app</span>
+        </button>
+        <span id="share-app-status" role="status" aria-live="polite"></span>
+        <input id="share-app-link" type="url" readonly hidden aria-label="圖庫連結 / Link to Pose Gallery">
+      </div>
     <section class="intro">
       <div><p class="eyebrow">每個角度，都有靈感。 / INSPIRATION FROM EVERY ANGLE.</p><h1>尋找下一個創作參考。<span class="heading-en" lang="en">Find your next reference.</span></h1><p class="subtitle">探索姿勢、服裝及人像，讓創作靈感延續。<br><span lang="en">Explore poses, outfits, and faces. Keep your creative flow going.</span></p></div>
       <div class="library-total"><strong>4,345</strong><span>項參考圖片 / references</span></div>

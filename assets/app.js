@@ -30,7 +30,48 @@
   const title = item => `${item.name} / ${item.nameEn}`;
   const number = value => value.toLocaleString('en');
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  $('info-button').addEventListener('click', () => $('info-dialog').showModal());
+  let shareResetTimer;
+  function resetShareLabel() {
+    clearTimeout(shareResetTimer);
+    $('share-app-label').textContent = '分享此應用程式 / Share this app';
+  }
+  $('info-button').addEventListener('click', () => {
+    resetShareLabel();
+    $('share-app-status').textContent = '';
+    $('share-app-link').hidden = true;
+    $('info-dialog').showModal();
+  });
+  $('share-app-button').addEventListener('click', async () => {
+    const url = location.protocol === 'file:'
+      ? document.querySelector('link[rel="canonical"]').href : location.href;
+    resetShareLabel();
+    $('share-app-button').disabled = true;
+    $('share-app-status').textContent = '';
+    $('share-app-link').hidden = true;
+    try {
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isMobile && navigator.share) {
+        try {
+          await navigator.share({ title: 'Pose Gallery', url });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      await navigator.clipboard.writeText(url);
+      $('share-app-label').textContent = '已複製連結 / Link Copied';
+      shareResetTimer = setTimeout(resetShareLabel, 1000);
+    } catch {
+      $('share-app-status').textContent = '請複製下方連結。 / Please copy the link below.';
+      $('share-app-link').value = url;
+      $('share-app-link').hidden = false;
+      $('share-app-link').focus();
+      $('share-app-link').select();
+    } finally {
+      $('share-app-button').disabled = false;
+    }
+  });
   $('info-close').addEventListener('click', () => $('info-dialog').close());
   $('info-dialog').addEventListener('close', () => $('info-button').focus());
   $('info-dialog').addEventListener('click', event => {
