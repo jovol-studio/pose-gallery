@@ -3,7 +3,7 @@
   "short_name": "Pose Gallery",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "theme_color": "#7543b5",
   "icons": [
     {
